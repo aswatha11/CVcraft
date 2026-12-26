@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- CVcraft Homepage -->
+
+<header class="home-header">
+    <div class="logo">CV<span>craft.</span></div>
+
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="templates.html">Templates</a>
+    <a href="about.html">About</a>
+</nav>
+
+    <button class="nav-button"
+        onclick="document.querySelector('.editor').scrollIntoView({behavior:'smooth'})">
+        Build Resume
+</button>
+<div style="text-align:center; margin:20px;">
+    <a href="index.html">← Back to Home</a>
+</div>
+</header>
+
+<section class="hero" id="home">
+
+    <p class="hero-tag">YOUR CAREER STARTS HERE</p>
+
+    <h1>
+        Create Your Resume.<br>
+        <span>Shape Your Future.</span>
+    </h1>
+
+    <p class="hero-description">
+        Build a professional resume with ease.
+        Choose your favourite template, add your details
+        and download your resume in minutes.
+    </p>
+
+    <button class="hero-button"
+        onclick="document.querySelector('.editor').scrollIntoView({behavior:'smooth'})">
+        Create My Resume →
+    </button>
+
+    <p class="hero-note">
+        Simple · Smart · Professional
+    </p>
+
+</section>
+<!-- Features Section -->
+
+<section class="features" id="features">
+
+    <p class="hero-tag">WHY CHOOSE CVCRAFT?</p>
+
+    <h2>Everything You Need to Build Your Resume</h2>
+
+    <div class="features-container">
+
+        <div class="feature-card">
+            <h3>✦ Professional Templates</h3>
+            <p>Choose from beautiful and professional resume designs.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>✎ Easy Editing</h3>
+            <p>Add your personal details and update your resume easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>↓ PDF Download</h3>
+            <p>Download your completed resume in PDF format.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- How It Works Section -->
+
+<section class="how-it-works" id="about">
+
+    <p class="hero-tag">THREE SIMPLE STEPS</p>
+
+    <h2>How CVcraft Works</h2>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Choose a Template</h3>
+            <p>Select a professional resume design you like.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Add Your Details</h3>
+            <p>Enter your education, skills and experience.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Download Resume</h3>
+            <p>Preview your resume and download it as a PDF.</p>
+        </div>
+
+    </div>
+
+</section>
+  <h1>Resume Builder</h1>
+
+  <main class="workspace">
+    <section class="editor">
+        <label for="template">Choose a resume template</label>
+
+<select id="template">
+  <option value="sidebar">Classic Sidebar</option>
+  <option value="modern">Modern</option>
+  <option value="simple">Simple</option>
+  <option value="navy">Navy Professional</option>
+  <option value="sage">Sage Green</option>
+  <option value="burgundy">Burgundy Elegant</option>
+  <option value="minimal">Minimal Black</option>
+  <option value="lavender">Lavender Creative</option>
+  <option value="teal">Teal Executive</option>
+  <option value="centered">Centered Classic</option>
+  <option value="twocolumn">Two Column Professional</option>
+  <option value="executive">Executive Resume</option>
+  <option value="creative">Creative Resume</option>
+  <option value="minimalist">Minimalist Resume</option>
+  <option value="corporate">Corporate Resume</option>
+  <option value="student">Student Resume</option>
+  <option value="elegant">Elegant Resume</option>
+</select>
+
+<h2>Choose Your Design</h2>
+
+<div class="template-gallery">
+
+  <div class="template-card" onclick="selectTemplate('sidebar')">
+    <div class="mini navy">CLASSIC</div>
+    <p>Classic Sidebar</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('modern')">
+    <div class="mini modern">MODERN</div>
+    <p>Modern Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('simple')">
+    <div class="mini simple">SIMPLE</div>
+    <p>Simple Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('sage')">
+    <div class="mini sage">SAGE</div>
+    <p>Sage Green</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('lavender')">
+    <div class="mini lavender">CREATIVE</div>
+    <p>Creative Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('twocolumn')">
+    <div class="mini twocol">PROFESSIONAL</div>
+    <p>Two Column</p>
+  </div>
+
+</div>
+</select>
+<h2>Choose Your Design</h2>
+
+<div class="template-gallery">
+
+  <div class="template-card" onclick="selectTemplate('sidebar')">
+    <div class="mini navy">CLASSIC</div>
+    <p>Classic Sidebar</p>
+    <div class="template-card" onclick="selectTemplate('executive')">
+  <div class="mini executive">EXECUTIVE</div>
+  <p>Executive Resume</p>
+</div>
+
+<div class="template-card" onclick="selectTemplate('creative')">
+  <div class="mini creative">CREATIVE</div>
+  <p>Creative Resume</p>
+</div>
+
+<div class="template-card" onclick="selectTemplate('minimalist')">
+  <div class="mini minimalist">MINIMAL</div>
+  <p>Minimalist Resume</p>
+</div>
+
+<div class="template-card" onclick="selectTemplate('corporate')">
+  <div class="mini corporate">CORPORATE</div>
+  <p>Corporate Resume</p>
+</div>
+
+<div class="template-card" onclick="selectTemplate('student')">
+  <div class="mini student">STUDENT</div>
+  <p>Student Resume</p>
+</div>
+
+<div class="template-card" onclick="selectTemplate('elegant')">
+  <div class="mini elegant">ELEGANT</div>
+  <p>Elegant Resume</p>
+</div>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('modern')">
+    <div class="mini modern">MODERN</div>
+    <p>Modern Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('simple')">
+    <div class="mini simple">SIMPLE</div>
+    <p>Simple Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('sage')">
+    <div class="mini sage">SAGE</div>
+    <p>Sage Green</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('lavender')">
+    <div class="mini lavender">CREATIVE</div>
+    <p>Creative Resume</p>
+  </div>
+
+  <div class="template-card" onclick="selectTemplate('twocolumn')">
+    <div class="mini twocol">PROFESSIONAL</div>
+    <p>Two Column</p>
+  </div>
+
+</div>
+     <h2>Enter your details</h2>
+      <form id="details">
+        <label>Full name
+          <input id="name" placeholder="Your full name">
+        </label>
+        <label>Job title or course
+          <input id="title" placeholder="Your course or role">
+        </label>
+        <label>Profile photo
+          <input id="photo" type="file" accept="image/*">
+        </label>
+        <label>Phone
+          <input id="phone" type="tel" placeholder="Phone number">
+        </label>
+        <label>Email
+          <input id="email" type="email" placeholder="Email address">
+        </label>
+        <label>LinkedIn
+          <input id="linkedin" placeholder="LinkedIn URL">
+        </label>
+        <label>Profile
+          <textarea id="profile" rows="4"></textarea>
+        </label>
+        <label>Education</label>
+
+<div id="education-list">
+  <div class="education-entry">
+    <input type="text" placeholder="Degree / Course">
+    <input type="text" placeholder="College / School">
+    <input type="text" placeholder="Year">
+    <input type="text" placeholder="Percentage / CGPA">
+  </div>
+</div>
+
+<button type="button" onclick="addEducation()">
+  + Add Education
+</button>
+        <label>Skills
+          <textarea id="skills" rows="3"></textarea>
+        </label>
+        <label>Areas of interest
+          <textarea id="interests" rows="3"></textarea>
+        </label>
+        <label>Projects and hackathons
+          <textarea id="projects" rows="5"></textarea>
+        </label>
+        <label>Certificates and workshops
+          <textarea id="certificates" rows="5"></textarea>
+        </label>
+        <label>Activities
+          <textarea id="activities" rows="3"></textarea>
+        </label>
+      </form>
+      <button type="button" onclick="downloadResume()">
+  Download Resume as PDF
+</button>
+    </section>
+
+    <section id="resume" class="sidebar">
+      <header class="resume-header">
+        <h1 id="out-name">Your Name</h1>
+        <p id="out-title">Your course or role</p>
+        <p id="out-linkedin"></p>
+      </header>
+      <div class="resume-body">
+        <aside>
+          <img id="out-photo" alt="Profile photo" hidden>
+          <h3>Contact</h3>
+          <p id="out-phone"></p>
+          <p id="out-email"></p>
+          <h3>Skills</h3>
+          <p id="out-skills"></p>
+          <h3>Areas of Interest</h3>
+          <p id="out-interests"></p>
+          <h3>Certificates</h3>
+          <p id="out-certificates"></p>
+          <h3>Activities</h3>
+          <p id="out-activities"></p>
+        </aside>
+        <article>
+          <h3>Profile</h3>
+          <p id="out-profile"></p>
+          <h3>Education</h3>
+        <div id="out-education"></div>
+          <h3>Projects &amp; Hackathons</h3>
+          <p id="out-projects"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <!-- CVcraft Footer -->
+
+<footer class="footer" id="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>CV<span>craft.</span></h2>
+            <p>Build your resume. Shape your future.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">How It Works</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Get Started</h3>
+            <a href="#templates">Templates</a>
+            <a href="#home">Create Resume</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 CVcraft. All rights reserved.</p>
+    </div>
+
+</footer>
+</body>
+</html>
