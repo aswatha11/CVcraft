@@ -1,0 +1,704 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f1f2f6;
+  font-family: Arial, sans-serif;
+  color: #263344;
+}
+
+body > h1 { text-align: center; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(400px, 2fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.editor {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+button {
+  padding: 12px 20px;
+  background: #334155;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#resume {
+  background: #f8f9fa;
+  min-height: 297mm;
+  box-shadow: 0 2px 12px #0002;
+  overflow-wrap: anywhere;
+}
+
+.resume-header {
+  background: #303c4b;
+  color: white;
+  padding: 28px 24px 28px 38%;
+}
+
+.resume-header h1 { margin: 0; }
+.resume-header p { margin: 8px 0; }
+
+.resume-body {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  min-height: 250mm;
+}
+
+aside {
+  background: #e1e3e7;
+  padding: 18px;
+}
+
+article { padding: 18px 24px; }
+
+#out-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+h3 {
+  text-transform: uppercase;
+  border-bottom: 1px solid #78818b;
+  padding-bottom: 5px;
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+
+#resume p {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+#resume.modern .resume-header {
+  background: #176b70;
+  padding: 24px;
+}
+
+#resume.simple .resume-header {
+  background: white;
+  color: #222;
+  padding: 24px;
+  border-bottom: 2px solid #222;
+}
+
+#resume.simple .resume-body {
+  display: block;
+}
+
+#resume.simple aside { background: white; }
+
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { padding: 0; background: white; }
+  body > h1, .editor { display: none; }
+  .workspace { display: block; }
+  #resume {
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+/* Template colours */
+#resume.navy      { --accent: #243b60; --side: #e3eaf4; }
+#resume.sage      { --accent: #466653; --side: #e5eee6; }
+#resume.burgundy  { --accent: #762d45; --side: #f3e5e9; }
+#resume.minimal   { --accent: #222222; --side: #f2f2f2; }
+#resume.lavender  { --accent: #624b91; --side: #eee8fa; }
+#resume.teal      { --accent: #12636a; --side: #dceeed; }
+
+/* Shared styling for the six new templates */
+#resume:is(.navy, .sage, .burgundy, .minimal, .lavender, .teal)
+.resume-header {
+  background: var(--accent);
+  color: white;
+  padding: 28px 24px;
+}
+
+#resume:is(.navy, .sage, .burgundy, .minimal, .lavender, .teal)
+aside {
+  background: var(--side);
+}
+
+#resume:is(.navy, .sage, .burgundy, .minimal, .lavender, .teal)
+h3 {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Layout variations */
+#resume.sage .resume-body {
+  grid-template-columns: 38% 62%;
+}
+
+#resume.burgundy .resume-header h1 {
+  font-family: Georgia, serif;
+}
+
+#resume.minimal .resume-header {
+  background: white;
+  color: #222;
+  border-bottom: 3px solid #222;
+}
+
+#resume.lavender #out-photo {
+  border-radius: 12px;
+}
+
+#resume.teal .resume-body {
+  grid-template-columns: 30% 70%;
+}
+#resume.teal .resume-body {
+  grid-template-columns: 70% 30%;
+}
+
+#resume.teal .resume-body article {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#resume.teal .resume-body aside {
+  grid-column: 2;
+  grid-row: 1;
+}
+#resume.centered .resume-header {
+  text-align: center;
+  background: white;
+  color: #222;
+  padding: 24px;
+  border-bottom: 2px solid #333;
+}
+
+#resume.centered .resume-body {
+  display: block;
+}
+
+#resume.centered aside {
+  background: white;
+  padding: 18px 24px;
+}
+
+#resume.centered #out-photo {
+  width: 90px;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+#resume.centered #out-photo[hidden] {
+  display: none;
+}
+#resume.twocolumn .resume-header {
+  background: #253047;
+  color: white;
+  padding: 35px;
+  text-align: left;
+}
+
+#resume.twocolumn .resume-body {
+  display: grid;
+  grid-template-columns: 50% 50%;
+}
+
+#resume.twocolumn aside {
+  background: #edf1f5;
+  padding: 25px;
+}
+
+#resume.twocolumn article {
+  padding: 25px;
+  background: white;
+}
+
+#resume.twocolumn h3 {
+  color: #253047;
+  border-bottom: 2px solid #253047;
+}
+.template-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.template-card {
+  background: white;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.template-card:hover {
+  border: 2px solid #334155;
+  transform: translateY(-3px);
+}
+
+.mini {
+  height: 100px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 13px;
+  border: 1px solid #ddd;
+}
+
+.navy { background: #243b60; color: white; }
+.modern { background: #176b70; color: white; }
+.simple { background: white; color: black; }
+.sage { background: #466653; color: white; }
+.lavender { background: #624b91; color: white; }
+.twocol { background: #253047; color: white; }
+.template-card {
+  background: white;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.template-card:hover {
+  border-color: #334155;
+  transform: translateY(-4px);
+}
+
+.mini {
+  height: 150px;
+  background: white;
+  border: 1px solid #ccc;
+  display: flex;
+  overflow: hidden;
+  font-size: 9px;
+}
+
+.mini::before {
+  content: "";
+  width: 35%;
+  background: #243b60;
+}
+
+.mini::after {
+  content: "NAME HERE     PROFILE     EDUCATION     SKILLS";
+  padding: 20px 8px;
+  color: #333;
+  font-size: 9px;
+}
+
+.mini.modern::before { background: #176b70; }
+.mini.sage::before { background: #466653; }
+.mini.lavender::before { background: #624b91; }
+.mini.twocol::before { background: #253047; }
+
+.mini.simple::before {
+  display: none;
+}
+
+.mini.simple {
+  border-top: 8px solid #333;
+}
+
+.template-card p {
+  font-weight: bold;
+  font-size: 13px;
+}
+/* New resume templates */
+
+#resume.executive .resume-header {
+  background: #172b4d;
+  text-align: center;
+  padding: 35px;
+}
+
+#resume.creative .resume-header {
+  background: #a34f76;
+  padding: 35px;
+}
+
+#resume.creative aside {
+  background: #f8e9f0;
+}
+
+#resume.minimalist .resume-header {
+  background: white;
+  color: #222;
+  border-bottom: 3px solid #222;
+}
+
+#resume.minimalist .resume-body {
+  display: block;
+}
+
+#resume.minimalist aside {
+  background: white;
+}
+
+#resume.corporate .resume-header {
+  background: #263b50;
+  padding: 40px;
+}
+
+#resume.corporate aside {
+  background: #e8edf2;
+}
+
+#resume.student .resume-header {
+  background: #26736c;
+  text-align: center;
+}
+
+#resume.student aside {
+  background: #e6f4f1;
+}
+
+#resume.elegant .resume-header {
+  background: #573c50;
+  text-align: center;
+  font-family: Georgia, serif;
+}
+
+#resume.elegant h3 {
+  color: #573c50;
+  border-bottom: 1px solid #573c50;
+}
+.mini.executive { background: #172b4d; color: white; }
+.mini.creative { background: #a34f76; color: white; }
+.mini.minimalist { background: #eee; color: black; }
+.mini.corporate { background: #263b50; color: white; }
+.mini.student { background: #26736c; color: white; }
+.mini.elegant { background: #573c50; color: white; }
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    h1:first-child,
+    .editor,
+    .template-gallery,
+    button {
+        display: none !important;
+    }
+
+    .workspace {
+        display: block !important;
+    }
+
+    #resume {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+}
+/* CVcraft Homepage */
+
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eee8;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #075c43;
+}
+
+.logo span {
+    color: #18a66a;
+}
+
+.home-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.home-header nav a {
+    text-decoration: none;
+    color: #263b32;
+    font-weight: 500;
+}
+
+.nav-button,
+.hero-button {
+    background: #087a50;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f0f8f3;
+}
+
+.hero-tag {
+    color: #087a50;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #123c2c;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #159765;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 20px auto 30px;
+    color: #52665b;
+    line-height: 1.8;
+}
+
+.hero-button {
+    padding: 16px 30px;
+    font-size: 16px;
+}
+
+.hero-note {
+    color: #718278;
+    margin-top: 25px;
+}
+/* Features Section */
+
+.features {
+    padding: 80px 7%;
+    text-align: center;
+    background: #ffffff;
+}
+
+.features h2 {
+    font-size: 32px;
+    color: #123c2c;
+    margin-bottom: 45px;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: #f0f8f3;
+    padding: 30px;
+    width: 260px;
+    border-radius: 14px;
+    border: 1px solid #dceee2;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 80, 50, 0.12);
+}
+
+.feature-card h3 {
+    color: #087a50;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #52665b;
+    line-height: 1.7;
+}
+/* How It Works Section */
+
+.how-it-works {
+    padding: 80px 7%;
+    text-align: center;
+    background: #f0f8f3;
+}
+
+.how-it-works h2 {
+    font-size: 32px;
+    color: #123c2c;
+    margin-bottom: 45px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    background: white;
+    padding: 30px;
+    width: 260px;
+    border-radius: 14px;
+    border: 1px solid #dceee2;
+}
+
+.step-number {
+    font-size: 35px;
+    font-weight: bold;
+    color: #159765;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    color: #123c2c;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #52665b;
+    line-height: 1.7;
+}
+/* CVcraft Footer */
+
+.footer {
+    background: #123c2c;
+    color: white;
+    padding: 55px 7% 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h2 {
+    font-size: 28px;
+}
+
+.footer-brand h2 span {
+    color: #55d69a;
+}
+
+.footer-brand p {
+    color: #c5d9ce;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    color: #55d69a;
+}
+
+.footer-links a {
+    color: #e1eee6;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #426253;
+    padding-top: 20px;
+    text-align: center;
+    color: #c5d9ce;
+}
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .home-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .home-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .features h2,
+    .how-it-works h2 {
+        font-size: 26px;
+    }
+
+    .features-container,
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card,
+    .step-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
